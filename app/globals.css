@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07111b;
+  --foreground: #eef6ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(45, 212, 191, 0.1), transparent 25%),
+    linear-gradient(180deg, #07111b 0%, #0c1726 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.1), transparent 25%),
+    radial-gradient(circle at 15% 0%, rgba(125, 211, 252, 0.08), transparent 30%);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(165 243 252);
+}
+
+.panel,
+.card {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.panel,
+.card {
+  padding: 1.25rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgb(240 249 255);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.85rem 1rem;
+  color: rgb(240 249 255);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+.primary-button,
+.secondary-button,
+.sample-index,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary-button {
+  border-radius: 9999px;
+  background: rgb(34 211 238);
+  padding: 0.85rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgb(8 17 31);
+  text-decoration: none;
+}
+
+.primary-button:hover {
+  background: rgb(103 232 249);
+}
+
+.secondary-button {
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  padding: 0.75rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgb(226 232 240);
+  background: transparent;
+}
+
+.secondary-button:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: rgb(165 243 252);
+}
+
+.sample-row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.9rem 1rem;
+}
+
+.sample-index {
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: rgb(165 243 252);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chip {
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 0.6rem 0.95rem;
+  font-size: 0.85rem;
+  color: rgb(226 232 240);
+  cursor: pointer;
+}
+
+.chip:has(.peer:checked) {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(34, 211, 238, 0.12);
+  color: rgb(165 243 252);
+}
